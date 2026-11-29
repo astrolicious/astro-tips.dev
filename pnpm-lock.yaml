@@ -187,28 +187,28 @@ importers:
     dependencies:
       '@astrojs/cloudflare':
         specifier: 15.0.0-beta.6
-        version: 15.0.0-beta.6(@types/node@26.6.6)(astro@7.4.13(@types/node@26.6.6)(yaml@2.9.1))(workerd@1.20261127.1)(yaml@2.9.1)
+        version: 15.0.0-beta.6(@types/node@26.6.11)(astro@7.4.13(@types/node@26.6.11)(yaml@2.9.1))(workerd@1.20261127.1)(yaml@2.9.1)
       '@astrojs/starlight':
         specifier: 0.43.2
-        version: 0.43.2(astro@7.4.13(@types/node@26.6.6)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta)
+        version: 0.43.2(astro@7.4.13(@types/node@26.6.11)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta)
       '@fontsource/inter':
         specifier: ^5.3.0
         version: 5.3.0
       astro:
         specifier: 7.4.13
-        version: 7.4.13(@types/node@26.6.6)(yaml@2.9.1)
+        version: 7.4.13(@types/node@26.6.11)(yaml@2.9.1)
       satori-astro:
         specifier: ^0.4.1
-        version: 0.4.1(astro@7.4.13(@types/node@26.6.6)(yaml@2.9.1))(sharp@0.35.5(@types/node@26.6.6))
+        version: 0.4.1(astro@7.4.13(@types/node@26.6.11)(yaml@2.9.1))(sharp@0.35.5(@types/node@26.6.11))
       semver:
         specifier: 7.8.6
         version: 7.8.6
       sharp:
         specifier: 0.35.5
-        version: 0.35.5(@types/node@26.6.6)
+        version: 0.35.5(@types/node@26.6.11)
       starlight-package-managers:
         specifier: 0.13.1
-        version: 0.13.1(@astrojs/starlight@0.43.2(astro@7.4.13(@types/node@26.6.6)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))
+        version: 0.13.1(@astrojs/starlight@0.43.2(astro@7.4.13(@types/node@26.6.11)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))
     devDependencies:
       '@astrojs/ts-content-mapper':
         specifier: 0.2.0
@@ -218,19 +218,19 @@ importers:
         version: 2.6.9
       '@cloudflare/vite-plugin':
         specifier: 2.0.0-rc.6
-        version: 2.0.0-rc.6(@types/node@26.6.6)(vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1))(workerd@1.20261127.1)
+        version: 2.0.0-rc.6(@types/node@26.6.11)(vite@8.3.8(@types/node@26.6.11)(yaml@2.9.1))(workerd@1.20261127.1)
       '@types/mdast':
         specifier: 4.0.4
         version: 4.0.4
       '@types/node':
-        specifier: 26.6.6
-        version: 26.6.6
+        specifier: 26.6.11
+        version: 26.6.11
       '@types/semver':
         specifier: 7.8.0
         version: 7.8.0
       cf:
         specifier: 1.0.0-rc.6
-        version: 1.0.0-rc.6(@types/node@26.6.6)
+        version: 1.0.0-rc.6(@types/node@26.6.11)
       mdast-util-mdx:
         specifier: 3.0.0
         version: 3.0.0(supports-color@10.2.2)
@@ -1249,8 +1249,8 @@ packages:
   '@types/nlcst@2.0.3':
     resolution: {integrity: sha512-vSYNSDe6Ix3q+6Z7ri9lyWqgGhJTmzRjZRqyq15N0Z/1/UnVsno9G/N40NBijoYx2seFDIl0+B2mgAb9mezUCA==}
 
-  '@types/node@26.6.6':
-    resolution: {integrity: sha512-MzQj+8Kx3XI40OmUAE6Qoh58ZMNstNNMwn2nfd3qWsfe7nDNSqJNzes4njhz6AHwrSHOffSLwXU6yb474Q4aog==}
+  '@types/node@26.6.11':
+    resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
 
   '@types/sax@1.2.7':
     resolution: {integrity: sha512-rO73L89PJxeYM3s3pPPjiPgVVcymqU490g0YO5n5By0k2Erzj6tay/4lr1CHAAU4JyOWd1rpQ8bCf6cZfHU96A==}
@@ -2515,15 +2515,15 @@ snapshots:
       '@emnapi/runtime': 1.11.3
       '@napi-rs/wasm-runtime': 1.2.4(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)
 
-  '@astrojs/cloudflare@15.0.0-beta.6(@types/node@26.6.6)(astro@7.4.13(@types/node@26.6.6)(yaml@2.9.1))(workerd@1.20261127.1)(yaml@2.9.1)':
+  '@astrojs/cloudflare@15.0.0-beta.6(@types/node@26.6.11)(astro@7.4.13(@types/node@26.6.11)(yaml@2.9.1))(workerd@1.20261127.1)(yaml@2.9.1)':
     dependencies:
       '@astrojs/internal-helpers': 0.13.0
       '@astrojs/underscore-redirects': 1.0.4
-      '@cloudflare/vite-plugin': 2.0.0-rc.6(@types/node@26.6.6)(vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1))(workerd@1.20261127.1)
-      astro: 7.4.13(@types/node@26.6.6)(yaml@2.9.1)
+      '@cloudflare/vite-plugin': 2.0.0-rc.6(@types/node@26.6.11)(vite@8.3.8(@types/node@26.6.11)(yaml@2.9.1))(workerd@1.20261127.1)
+      astro: 7.4.13(@types/node@26.6.11)(yaml@2.9.1)
       piccolore: 0.1.3
       prismjs: 1.30.0
-      vite: 8.3.8(@types/node@26.6.6)(yaml@2.9.1)
+      vite: 8.3.8(@types/node@26.6.11)(yaml@2.9.1)
     transitivePeerDependencies:
       - '@types/node'
       - '@vitejs/devtools'
@@ -2622,11 +2622,11 @@ snapshots:
       github-slugger: 2.0.0
       satteri: 0.11.7
 
-  '@astrojs/mdx@8.1.6(@astrojs/markdown-satteri@0.4.10)(astro@7.4.13(@types/node@26.6.6)(yaml@2.9.1))':
+  '@astrojs/mdx@8.1.6(@astrojs/markdown-satteri@0.4.10)(astro@7.4.13(@types/node@26.6.11)(yaml@2.9.1))':
     dependencies:
       '@astrojs/internal-helpers': 0.13.2
       '@astrojs/markdown-satteri': 0.4.10
-      astro: 7.4.13(@types/node@26.6.6)(yaml@2.9.1)
+      astro: 7.4.13(@types/node@26.6.11)(yaml@2.9.1)
       es-module-lexer: 3.0.5
 
   '@astrojs/prism@4.1.2':
@@ -2643,16 +2643,16 @@ snapshots:
       sitemap: 10.0.0
       zod: 4.6.7
 
-  '@astrojs/starlight@0.43.2(astro@7.4.13(@types/node@26.6.6)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta)':
+  '@astrojs/starlight@0.43.2(astro@7.4.13(@types/node@26.6.11)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta)':
     dependencies:
       '@astrojs/markdown-satteri': 0.4.10
-      '@astrojs/mdx': 8.1.6(@astrojs/markdown-satteri@0.4.10)(astro@7.4.13(@types/node@26.6.6)(yaml@2.9.1))
+      '@astrojs/mdx': 8.1.6(@astrojs/markdown-satteri@0.4.10)(astro@7.4.13(@types/node@26.6.11)(yaml@2.9.1))
       '@astrojs/sitemap': 3.7.6
       '@pagefind/default-ui': 1.3.0
       '@types/hast': 3.0.5
       '@types/mdast': 4.0.4
-      astro: 7.4.13(@types/node@26.6.6)(yaml@2.9.1)
-      astro-expressive-code: 0.44.4(astro@7.4.13(@types/node@26.6.6)(yaml@2.9.1))
+      astro: 7.4.13(@types/node@26.6.11)(yaml@2.9.1)
+      astro-expressive-code: 0.44.4(astro@7.4.13(@types/node@26.6.11)(yaml@2.9.1))
       bcp-47: 2.1.0
       hast-util-format: 1.1.0
       hast-util-select: 6.0.4
@@ -2691,7 +2691,7 @@ snapshots:
 
   '@astrojs/underscore-redirects@1.0.4': {}
 
-  '@astrojs/vite-plugin-astro@0.1.3(vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1))':
+  '@astrojs/vite-plugin-astro@0.1.3(vite@8.3.8(@types/node@26.6.11)(yaml@2.9.1))':
     dependencies:
       '@astrojs/compiler-rs': 0.5.3
       '@astrojs/internal-helpers': 0.13.2
@@ -2701,7 +2701,7 @@ snapshots:
       magic-string: 1.4.5
       rolldown: 1.2.19
       smol-toml: 1.9.1
-      vite: 8.3.8(@types/node@26.6.6)(yaml@2.9.1)
+      vite: 8.3.8(@types/node@26.6.11)(yaml@2.9.1)
       zod: 4.6.7
 
   '@babel/helper-string-parser@7.29.14': {}
@@ -2861,9 +2861,9 @@ snapshots:
     dependencies:
       zod: 4.6.6
 
-  '@cloudflare/runtime-types@0.1.34(@types/node@26.6.6)':
+  '@cloudflare/runtime-types@0.1.34(@types/node@26.6.11)':
     dependencies:
-      miniflare: 5.20261123.1-beta(@types/node@26.6.6)
+      miniflare: 5.20261123.1-beta(@types/node@26.6.11)
       workerd: 1.20261123.1
     transitivePeerDependencies:
       - '@types/node'
@@ -2871,9 +2871,9 @@ snapshots:
       - kerberos
       - utf-8-validate
 
-  '@cloudflare/runtime-types@0.1.35(@types/node@26.6.6)':
+  '@cloudflare/runtime-types@0.1.35(@types/node@26.6.11)':
     dependencies:
-      miniflare: 5.20261127.0-beta(@types/node@26.6.6)
+      miniflare: 5.20261127.0-beta(@types/node@26.6.11)
       workerd: 1.20261127.1
     transitivePeerDependencies:
       - '@types/node'
@@ -2887,15 +2887,15 @@ snapshots:
     optionalDependencies:
       workerd: 1.20261127.1
 
-  '@cloudflare/vite-plugin@2.0.0-rc.6(@types/node@26.6.6)(vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1))(workerd@1.20261127.1)':
+  '@cloudflare/vite-plugin@2.0.0-rc.6(@types/node@26.6.11)(vite@8.3.8(@types/node@26.6.11)(yaml@2.9.1))(workerd@1.20261127.1)':
     dependencies:
       '@cloudflare/build-output-utils': 1.0.0-rc.5
       '@cloudflare/config': 1.0.0-rc.5
-      '@cloudflare/runtime-types': 0.1.35(@types/node@26.6.6)
+      '@cloudflare/runtime-types': 0.1.35(@types/node@26.6.11)
       '@cloudflare/unenv-preset': 2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261127.1)
-      miniflare: 5.20261127.0-beta(@types/node@26.6.6)
+      miniflare: 5.20261127.0-beta(@types/node@26.6.11)
       unenv: 2.0.0-rc.24
-      vite: 8.3.8(@types/node@26.6.6)(yaml@2.9.1)
+      vite: 8.3.8(@types/node@26.6.11)(yaml@2.9.1)
       ws: 8.21.0
     transitivePeerDependencies:
       - '@types/node'
@@ -3382,13 +3382,13 @@ snapshots:
     dependencies:
       '@types/unist': 3.0.3
 
-  '@types/node@26.6.6':
+  '@types/node@26.6.11':
     dependencies:
       undici-types: 8.9.0
 
   '@types/sax@1.2.7':
     dependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.11
 
   '@types/semver@7.8.0': {}
 
@@ -3472,20 +3472,20 @@ snapshots:
 
   aria-query@5.3.2: {}
 
-  astro-expressive-code@0.44.4(astro@7.4.13(@types/node@26.6.6)(yaml@2.9.1)):
+  astro-expressive-code@0.44.4(astro@7.4.13(@types/node@26.6.11)(yaml@2.9.1)):
     dependencies:
-      astro: 7.4.13(@types/node@26.6.6)(yaml@2.9.1)
+      astro: 7.4.13(@types/node@26.6.11)(yaml@2.9.1)
       rehype-expressive-code: 0.44.4
       url-extras: 0.1.0
 
-  astro@7.4.13(@types/node@26.6.6)(yaml@2.9.1):
+  astro@7.4.13(@types/node@26.6.11)(yaml@2.9.1):
     dependencies:
       '@astrojs/compiler-rs': 0.5.3
       '@astrojs/internal-helpers': 0.13.2
       '@astrojs/markdown-satteri': 0.4.10
       '@astrojs/runtime': 0.1.2
       '@astrojs/telemetry': 3.4.2
-      '@astrojs/vite-plugin-astro': 0.1.3(vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1))
+      '@astrojs/vite-plugin-astro': 0.1.3(vite@8.3.8(@types/node@26.6.11)(yaml@2.9.1))
       '@capsizecss/unpack': 4.0.1
       '@clack/prompts': 1.9.0
       '@oslojs/encoding': 1.1.0
@@ -3528,12 +3528,12 @@ snapshots:
       unifont: 1.0.3
       unstorage: 1.17.6
       verkit: 0.5.0
-      vite: 8.3.8(@types/node@26.6.6)(yaml@2.9.1)
-      vitefu: 1.1.4(vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1))
+      vite: 8.3.8(@types/node@26.6.11)(yaml@2.9.1)
+      vitefu: 1.1.4(vite@8.3.8(@types/node@26.6.11)(yaml@2.9.1))
       xxhash-wasm: 1.1.0
       zod: 4.6.7
     optionalDependencies:
-      sharp: 0.35.5(@types/node@26.6.6)
+      sharp: 0.35.5(@types/node@26.6.11)
     transitivePeerDependencies:
       - '@azure/app-configuration'
       - '@azure/cosmos'
@@ -3589,13 +3589,13 @@ snapshots:
 
   ccount@2.0.1: {}
 
-  cf@1.0.0-rc.6(@types/node@26.6.6):
+  cf@1.0.0-rc.6(@types/node@26.6.11):
     dependencies:
       '@cloudflare/build-output-utils': 1.0.0-rc.4
       '@cloudflare/config': 1.0.0-rc.4
-      '@cloudflare/runtime-types': 0.1.34(@types/node@26.6.6)
+      '@cloudflare/runtime-types': 0.1.34(@types/node@26.6.11)
       blake3-wasm: 2.1.5
-      miniflare: 5.20261123.1-beta(@types/node@26.6.6)
+      miniflare: 5.20261123.1-beta(@types/node@26.6.11)
     transitivePeerDependencies:
       - '@types/node'
       - bufferutil
@@ -4265,10 +4265,10 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  miniflare@5.20261123.1-beta(@types/node@26.6.6):
+  miniflare@5.20261123.1-beta(@types/node@26.6.11):
     dependencies:
       '@cspotcode/source-map-support': 0.8.1
-      sharp: 0.35.5(@types/node@26.6.6)
+      sharp: 0.35.5(@types/node@26.6.11)
       undici: 7.30.2
       workerd: 1.20261123.1
       ws: 8.21.0
@@ -4278,10 +4278,10 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  miniflare@5.20261127.0-beta(@types/node@26.6.6):
+  miniflare@5.20261127.0-beta(@types/node@26.6.11):
     dependencies:
       '@cspotcode/source-map-support': 0.8.1
-      sharp: 0.35.5(@types/node@26.6.6)
+      sharp: 0.35.5(@types/node@26.6.11)
       undici: 7.30.2
       workerd: 1.20261127.1
       ws: 8.21.0
@@ -4478,11 +4478,11 @@ snapshots:
       '@rolldown/binding-win32-arm64-msvc': 1.3.3
       '@rolldown/binding-win32-x64-msvc': 1.3.3
 
-  satori-astro@0.4.1(astro@7.4.13(@types/node@26.6.6)(yaml@2.9.1))(sharp@0.35.5(@types/node@26.6.6)):
+  satori-astro@0.4.1(astro@7.4.13(@types/node@26.6.11)(yaml@2.9.1))(sharp@0.35.5(@types/node@26.6.11)):
     dependencies:
-      astro: 7.4.13(@types/node@26.6.6)(yaml@2.9.1)
+      astro: 7.4.13(@types/node@26.6.11)(yaml@2.9.1)
       satori: 0.26.0
-      sharp: 0.35.5(@types/node@26.6.6)
+      sharp: 0.35.5(@types/node@26.6.11)
 
   satori@0.26.0:
     dependencies:
@@ -4538,7 +4538,7 @@ snapshots:
 
   semver@7.8.6: {}
 
-  sharp@0.35.5(@types/node@26.6.6):
+  sharp@0.35.5(@types/node@26.6.11):
     dependencies:
       '@img/colour': 1.1.0
       detect-libc: 2.1.2
@@ -4569,7 +4569,7 @@ snapshots:
       '@img/sharp-win32-arm64': 0.35.5
       '@img/sharp-win32-ia32': 0.35.5
       '@img/sharp-win32-x64': 0.35.5
-      '@types/node': 26.6.6
+      '@types/node': 26.6.11
 
   shiki@4.6.0:
     dependencies:
@@ -4586,7 +4586,7 @@ snapshots:
 
   sitemap@10.0.0:
     dependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.11
       '@types/sax': 1.2.7
       sax: 1.6.1
 
@@ -4598,9 +4598,9 @@ snapshots:
 
   space-separated-tokens@2.0.2: {}
 
-  starlight-package-managers@0.13.1(@astrojs/starlight@0.43.2(astro@7.4.13(@types/node@26.6.6)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta)):
+  starlight-package-managers@0.13.1(@astrojs/starlight@0.43.2(astro@7.4.13(@types/node@26.6.11)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta)):
     dependencies:
-      '@astrojs/starlight': 0.43.2(astro@7.4.13(@types/node@26.6.6)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta)
+      '@astrojs/starlight': 0.43.2(astro@7.4.13(@types/node@26.6.11)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta)
 
   std-env@4.3.0: {}
 
@@ -4770,7 +4770,7 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.3
 
-  vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1):
+  vite@8.3.8(@types/node@26.6.11)(yaml@2.9.1):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -4778,13 +4778,13 @@ snapshots:
       rolldown: 1.2.19
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.11
       fsevents: 2.3.3
       yaml: 2.9.1
 
-  vitefu@1.1.4(vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1)):
+  vitefu@1.1.4(vite@8.3.8(@types/node@26.6.11)(yaml@2.9.1)):
     optionalDependencies:
-      vite: 8.3.8(@types/node@26.6.6)(yaml@2.9.1)
+      vite: 8.3.8(@types/node@26.6.11)(yaml@2.9.1)
 
   vscode-jsonrpc@9.0.3: {}
 
