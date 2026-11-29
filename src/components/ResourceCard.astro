@@ -165,14 +165,6 @@ const searchText = [
 		text-decoration: underline;
 	}
 
-	.resource-title:focus-visible,
-	.resource-author-chip:focus-visible,
-	.resource-tag-pill:focus-visible {
-		outline: 2px solid var(--sl-color-text-accent);
-		outline-offset: 2px;
-		border-radius: 0.25rem;
-	}
-
 	.resource-title-text {
 		overflow-wrap: anywhere;
 	}
@@ -288,5 +280,13 @@ const searchText = [
 		border-color: var(--sl-color-text-accent);
 		background-color: var(--sl-color-accent-low);
 		color: var(--sl-color-accent-high);
+	}
+
+	.resource-title:focus-visible,
+	.resource-author-chip:focus-visible,
+	.resource-tag-pill:focus-visible {
+		outline: 2px solid var(--sl-color-text-accent);
+		outline-offset: 2px;
+		border-radius: 0.25rem;
 	}
 </style>

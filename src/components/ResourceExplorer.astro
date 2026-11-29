@@ -508,14 +508,6 @@ const totalCount = resources.length;
 		color: var(--sl-color-gray-3);
 	}
 
-	.search-field input:focus-visible,
-	.sort-field select:focus-visible,
-	.filter-pill:focus-visible,
-	.action-button:focus-visible {
-		outline: 2px solid var(--sl-color-text-accent);
-		outline-offset: 2px;
-	}
-
 	.sort-field {
 		display: inline-flex;
 		align-items: center;
@@ -654,6 +646,14 @@ const totalCount = resources.length;
 	.action-button:hover {
 		border-color: var(--sl-color-text-accent);
 		color: var(--sl-color-text-accent);
+	}
+
+	.search-field input:focus-visible,
+	.sort-field select:focus-visible,
+	.filter-pill:focus-visible,
+	.action-button:focus-visible {
+		outline: 2px solid var(--sl-color-text-accent);
+		outline-offset: 2px;
 	}
 
 	.resource-grid {
