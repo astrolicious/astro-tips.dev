@@ -31,9 +31,8 @@ jobs:
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: app-token
         with:
-          # vars.BOT_APPID stores the numeric App ID
-          # jactionlint ignore=deprecated-action-input
-          app-id: ${{ vars.BOT_APPID }}
+          # vars.BOT_CLIENTID stores the GitHub App's Client ID
+          client-id: ${{ vars.BOT_CLIENTID }}
           # jactionlint ignore=secrets-outside-env
           private-key: ${{ secrets.BOT_SECRET }}
           permission-contents: write
