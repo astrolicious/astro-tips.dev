@@ -5,9 +5,8 @@ export default defineConfig({
 	accountId: '69e5e09fd9c27bf9e7540c12be67ab9d',
 	worker: {
 		name: 'astro-tips',
-		compatibilityDate: '2026-11-19',
+		compatibilityDate: '2026-11-27',
 		compatibilityFlags: [
-			'nodejs_process_version_24',
 			'temporal',
 			'wasm_source_url_support',
 			'request_signal_passthrough',
