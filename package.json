@@ -30,7 +30,7 @@
   },
   "devDependencies": {
     "@astrojs/ts-content-mapper": "0.2.0",
-    "@biomejs/biome": "2.6.8",
+    "@biomejs/biome": "2.6.9",
     "@cloudflare/vite-plugin": "2.0.0-rc.6",
     "@types/mdast": "4.0.4",
     "@types/node": "26.6.6",
