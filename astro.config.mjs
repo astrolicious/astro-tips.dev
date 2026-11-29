@@ -30,6 +30,12 @@ export default defineConfig({
 				baseUrl: 'https://github.com/astrolicious/astro-tips.dev/edit/main/',
 			},
 			lastUpdated: true,
+			pagefind: {
+				index: {
+					// Keep injected compatibility and author UI out of search excerpts.
+					excludeSelectors: ['.compat-summary', '.compat-wrapper', '.author-section'],
+				},
+			},
 			customCss: ['./src/styles/custom.css'],
 			head: [
 				{
