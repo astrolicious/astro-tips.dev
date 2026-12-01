@@ -2496,5 +2496,13 @@
     "link": "https://teyl.studio/en/articles/building-an-image-heavy-artist-portfolio-with-astro-sanity-and-cloudflare/",
     "updated": "2026-09-24",
     "slug": "image-heavy-artist-portfolio-astro-sanity-cloudflare"
+  },
+  {
+    "tags": ["utilities"],
+    "title": "We checked 3,197 Astro sites for SEO basics",
+    "description": "A study of Astro showcase sites for missing sitemaps, og:image tags and duplicate titles, with fixes: a shared layout with a required description, @astrojs/sitemap, and a robots.txt endpoint.",
+    "link": "https://headlark.com/guides/astro-seo-study",
+    "updated": "2026-10-22",
+    "slug": "astro-seo-study"
   }
 ]
