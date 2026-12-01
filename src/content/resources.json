@@ -2520,5 +2520,13 @@
     "link": "https://blog.kizu.dev/astro-v5-to-v7-upgrade/",
     "updated": "2026-11-02",
     "slug": "astro-v5-to-v7-upgrade"
+  },
+  {
+    "tags": ["starlight", "markdown"],
+    "title": "Add Mermaid diagrams to your Starlight documentation using Pele",
+    "description": "Render Mermaid code blocks to SVG at build time with Pele through a Sätteri mdast plugin, and theme the diagrams with Starlight color variables.",
+    "link": "https://hideoo.dev/notes/starlight-add-mermaid-diagrams-using-pele",
+    "updated": "2026-11-03",
+    "slug": "starlight-add-mermaid-diagrams-using-pele"
   }
 ]
