@@ -2488,5 +2488,77 @@
     "link": "https://celustka.dev/blog/astro-font-subsetting-build-time",
     "updated": "2026-11-18",
     "slug": "astro-font-subsetting-build-time"
+  },
+  {
+    "tags": ["images", "deploy", "3rd-party"],
+    "title": "Building a Fast, Image-Heavy Artist Portfolio with Astro, Sanity and Cloudflare",
+    "description": "A prerendered Astro portfolio fed by Sanity, with AVIF and WebP image variants and a publish button that triggers a Cloudflare Worker and a Pages deploy hook.",
+    "link": "https://teyl.studio/en/articles/building-an-image-heavy-artist-portfolio-with-astro-sanity-and-cloudflare/",
+    "updated": "2026-09-24",
+    "slug": "image-heavy-artist-portfolio-astro-sanity-cloudflare"
+  },
+  {
+    "tags": ["utilities"],
+    "title": "We checked 3,197 Astro sites for SEO basics",
+    "description": "A study of Astro showcase sites for missing sitemaps, og:image tags and duplicate titles, with fixes: a shared layout with a required description, @astrojs/sitemap, and a robots.txt endpoint.",
+    "link": "https://headlark.com/guides/astro-seo-study",
+    "updated": "2026-10-22",
+    "slug": "astro-seo-study"
+  },
+  {
+    "tags": ["migration", "deploy"],
+    "title": "WordPress to Astro: The Complete Guide to Migrating and Hosting",
+    "description": "Choose between headless WordPress and a full Markdown rebuild, plan redirects for changed URLs, and deploy a static or Node adapter build. The hosting steps use FlyWP.",
+    "link": "https://flywp.com/blog/21216/wordpress-to-astro/",
+    "updated": "2026-10-28",
+    "slug": "wordpress-to-astro-migrating-and-hosting"
+  },
+  {
+    "tags": ["migration"],
+    "title": "Astro v5 to v7 Upgrade",
+    "description": "An upgrade log from Astro 5.16.2 to 7.4.4: moving to src/content.config.ts with glob loaders, replacing slug and post.render(), fixing tab-indented YAML front matter, the unified remark processor, and JSX whitespace changes.",
+    "link": "https://blog.kizu.dev/astro-v5-to-v7-upgrade/",
+    "updated": "2026-11-02",
+    "slug": "astro-v5-to-v7-upgrade"
+  },
+  {
+    "tags": ["starlight", "markdown"],
+    "title": "Add Mermaid diagrams to your Starlight documentation using Pele",
+    "description": "Render Mermaid code blocks to SVG at build time with Pele through a Sätteri mdast plugin, and theme the diagrams with Starlight color variables.",
+    "link": "https://hideoo.dev/notes/starlight-add-mermaid-diagrams-using-pele",
+    "updated": "2026-11-03",
+    "slug": "starlight-add-mermaid-diagrams-using-pele"
+  },
+  {
+    "tags": ["3rd-party"],
+    "title": "Atmosphere Comments for Astro: Bluesky comments on your own site",
+    "description": "Show Bluesky replies as comments on an Astro site with the astro-atmosphere-comments integration, without API keys or a database.",
+    "link": "https://saltedlolly.com/2026/11/03/atmosphere-comments-for-astro",
+    "updated": "2026-11-03",
+    "slug": "atmosphere-comments-for-astro"
+  },
+  {
+    "tags": ["performance"],
+    "title": "The state of TanStack: Start, Redact and Astro compared",
+    "description": "The same two-page site built with Astro 7.4.5 and TanStack Start (React and Redact), benchmarked for LCP, JavaScript shipped and load time. Astro shipped 0 KiB of external JavaScript on the homepage.",
+    "link": "https://thingsandrewcaresabout.com/2026/11/11/special-edition-tanstack-vs-astro/",
+    "updated": "2026-11-11",
+    "slug": "tanstack-start-redact-astro-compared"
+  },
+  {
+    "tags": ["view-transitions", "images"],
+    "title": "My New Home, Forged in the Ways of the Old Web",
+    "description": "A personal Astro site with Open Graph cards rendered as HTML pages and captured with Puppeteer, a music player kept across pages with transition:persist, and WebGL cleanup on astro:before-swap.",
+    "link": "https://aria.dog/barks/new-home-old-web/",
+    "updated": "2026-11-12",
+    "slug": "new-home-old-web"
+  },
+  {
+    "tags": ["migration", "performance", "3rd-party"],
+    "title": "Wix headless with Astro: before and after, measured",
+    "description": "Seven Wix Editor sites moved to Wix-managed headless Astro, with Lighthouse before and after: mobile scores rose from 34 to 95 and LCP fell from 8.4 s to 2.9 s.",
+    "link": "https://www.simonabrahamworks.com/work/wix-headless-astro",
+    "updated": "2026-11-24",
+    "slug": "wix-headless-astro-measured"
   }
 ]
