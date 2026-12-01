@@ -2552,5 +2552,13 @@
     "link": "https://aria.dog/barks/new-home-old-web/",
     "updated": "2026-11-12",
     "slug": "new-home-old-web"
+  },
+  {
+    "tags": ["migration", "performance", "3rd-party"],
+    "title": "Wix headless with Astro: before and after, measured",
+    "description": "Seven Wix Editor sites moved to Wix-managed headless Astro, with Lighthouse before and after: mobile scores rose from 34 to 95 and LCP fell from 8.4 s to 2.9 s.",
+    "link": "https://www.simonabrahamworks.com/work/wix-headless-astro",
+    "updated": "2026-11-24",
+    "slug": "wix-headless-astro-measured"
   }
 ]
