@@ -2528,5 +2528,13 @@
     "link": "https://hideoo.dev/notes/starlight-add-mermaid-diagrams-using-pele",
     "updated": "2026-11-03",
     "slug": "starlight-add-mermaid-diagrams-using-pele"
+  },
+  {
+    "tags": ["3rd-party"],
+    "title": "Atmosphere Comments for Astro: Bluesky comments on your own site",
+    "description": "Show Bluesky replies as comments on an Astro site with the astro-atmosphere-comments integration, without API keys or a database.",
+    "link": "https://saltedlolly.com/2026/11/03/atmosphere-comments-for-astro",
+    "updated": "2026-11-03",
+    "slug": "atmosphere-comments-for-astro"
   }
 ]
