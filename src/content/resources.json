@@ -2504,5 +2504,13 @@
     "link": "https://headlark.com/guides/astro-seo-study",
     "updated": "2026-10-22",
     "slug": "astro-seo-study"
+  },
+  {
+    "tags": ["migration", "deploy"],
+    "title": "WordPress to Astro: The Complete Guide to Migrating and Hosting",
+    "description": "Choose between headless WordPress and a full Markdown rebuild, plan redirects for changed URLs, and deploy a static or Node adapter build. The hosting steps use FlyWP.",
+    "link": "https://flywp.com/blog/21216/wordpress-to-astro/",
+    "updated": "2026-10-28",
+    "slug": "wordpress-to-astro-migrating-and-hosting"
   }
 ]
