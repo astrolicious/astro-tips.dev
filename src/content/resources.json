@@ -2544,5 +2544,13 @@
     "link": "https://thingsandrewcaresabout.com/2026/11/11/special-edition-tanstack-vs-astro/",
     "updated": "2026-11-11",
     "slug": "tanstack-start-redact-astro-compared"
+  },
+  {
+    "tags": ["view-transitions", "images"],
+    "title": "My New Home, Forged in the Ways of the Old Web",
+    "description": "A personal Astro site with Open Graph cards rendered as HTML pages and captured with Puppeteer, a music player kept across pages with transition:persist, and WebGL cleanup on astro:before-swap.",
+    "link": "https://aria.dog/barks/new-home-old-web/",
+    "updated": "2026-11-12",
+    "slug": "new-home-old-web"
   }
 ]
