@@ -2512,5 +2512,13 @@
     "link": "https://flywp.com/blog/21216/wordpress-to-astro/",
     "updated": "2026-10-28",
     "slug": "wordpress-to-astro-migrating-and-hosting"
+  },
+  {
+    "tags": ["migration"],
+    "title": "Astro v5 to v7 Upgrade",
+    "description": "An upgrade log from Astro 5.16.2 to 7.4.4: moving to src/content.config.ts with glob loaders, replacing slug and post.render(), fixing tab-indented YAML front matter, the unified remark processor, and JSX whitespace changes.",
+    "link": "https://blog.kizu.dev/astro-v5-to-v7-upgrade/",
+    "updated": "2026-11-02",
+    "slug": "astro-v5-to-v7-upgrade"
   }
 ]
