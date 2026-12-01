@@ -2536,5 +2536,13 @@
     "link": "https://saltedlolly.com/2026/11/03/atmosphere-comments-for-astro",
     "updated": "2026-11-03",
     "slug": "atmosphere-comments-for-astro"
+  },
+  {
+    "tags": ["performance"],
+    "title": "The state of TanStack: Start, Redact and Astro compared",
+    "description": "The same two-page site built with Astro 7.4.5 and TanStack Start (React and Redact), benchmarked for LCP, JavaScript shipped and load time. Astro shipped 0 KiB of external JavaScript on the homepage.",
+    "link": "https://thingsandrewcaresabout.com/2026/11/11/special-edition-tanstack-vs-astro/",
+    "updated": "2026-11-11",
+    "slug": "tanstack-start-redact-astro-compared"
   }
 ]
