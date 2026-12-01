@@ -2488,5 +2488,13 @@
     "link": "https://celustka.dev/blog/astro-font-subsetting-build-time",
     "updated": "2026-11-18",
     "slug": "astro-font-subsetting-build-time"
+  },
+  {
+    "tags": ["images", "deploy", "3rd-party"],
+    "title": "Building a Fast, Image-Heavy Artist Portfolio with Astro, Sanity and Cloudflare",
+    "description": "A prerendered Astro portfolio fed by Sanity, with AVIF and WebP image variants and a publish button that triggers a Cloudflare Worker and a Pages deploy hook.",
+    "link": "https://teyl.studio/en/articles/building-an-image-heavy-artist-portfolio-with-astro-sanity-and-cloudflare/",
+    "updated": "2026-09-24",
+    "slug": "image-heavy-artist-portfolio-astro-sanity-cloudflare"
   }
 ]
