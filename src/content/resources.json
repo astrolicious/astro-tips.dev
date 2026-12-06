@@ -2560,5 +2560,13 @@
     "link": "https://www.simonabrahamworks.com/work/wix-headless-astro",
     "updated": "2026-11-24",
     "slug": "wix-headless-astro-measured"
+  },
+  {
+    "tags": ["deploy"],
+    "title": "Astro Content Security Policy as a real header on shared hosting (.htaccess)",
+    "description": "Astro writes its CSP as a meta tag on every page. A short build script merges them into one HTTP header in .htaccess for Apache or LiteSpeed, so frame-ancestors works and the policy covers the whole page.",
+    "link": "https://nordclient.com/uk/blog/astro-content-security-policy-htaccess",
+    "updated": "2026-12-06",
+    "slug": "astro-content-security-policy-htaccess"
   }
 ]
