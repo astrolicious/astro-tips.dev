@@ -53,7 +53,8 @@
       },
       "nursery": {
         "noZeroLengthUnit": "warn",
-        "useLogicalProperties": "warn"
+        "useLogicalProperties": "warn",
+        "noCollectionBracketAccess": "warn"
       },
       "security": {
         "noSecrets": "error"
