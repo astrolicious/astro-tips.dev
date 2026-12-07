@@ -1,7 +1,7 @@
 amends "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl"
 import "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Builtins.pkl"
 
-local linters = new Mapping<String, Step> {
+local allSteps = new Mapping<String, Step> {
     ["biome"] = (Builtins.biome) {
         glob = List("*.js", "*.mjs", "*.cjs", "*.ts", "*.mts", "*.cts", "*.jsx", "*.tsx", "*.json", "*.jsonc", "*.css", "*.astro")
         exclude = List("examples/shadcn-ui/**")
@@ -11,22 +11,25 @@ local linters = new Mapping<String, Step> {
     ["jactionlint"] = (Builtins.jactionlint) {
         check = "jactionlint --profile pedantic {{files}}"
     }
+    ["repo-invariants"] = new Step {
+        check = "node scripts/check-invariants.mjs"
+    }
 }
 
 hooks {
     ["pre-commit"] {
         fix = true
         stash = "git"
-        steps = linters
+        steps = allSteps
     }
     ["pre-push"] {
-        steps = linters
+        steps = allSteps
     }
     ["check"] {
-        steps = linters
+        steps = allSteps
     }
     ["fix"] {
         fix = true
-        steps = linters
+        steps = allSteps
     }
 }
