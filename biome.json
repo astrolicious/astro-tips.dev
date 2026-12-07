@@ -71,17 +71,5 @@
         "useBaseline": "warn"
       }
     }
-  },
-  "overrides": [
-    {
-      "includes": [".github/scripts/mdx.js"],
-      "linter": {
-        "rules": {
-          "security": {
-            "noSecrets": "off"
-          }
-        }
-      }
-    }
-  ]
+  }
 }
