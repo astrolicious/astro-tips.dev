@@ -26,6 +26,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Full history: the resources loader and its tests behave differently
+          # on shallow clones (see the "Shallow git clone detected" fallback).
+          fetch-depth: 0
 
       - name: Setup mise
         uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
