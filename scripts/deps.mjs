@@ -5,23 +5,44 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
+/**
+ * @param {string} command
+ * @param {string[]} args
+ * @returns {void}
+ */
 function run(command, args) {
-	return execFileSync(command, args, { cwd: ROOT, stdio: 'inherit' });
+	execFileSync(command, args, { cwd: ROOT, stdio: 'inherit' });
 }
 
+/**
+ * @param {string[]} args
+ * @returns {string}
+ */
 function git(args) {
 	return execFileSync('git', args, { cwd: ROOT, encoding: 'utf-8' }).trim();
 }
 
+/**
+ * @returns {any}
+ */
 function readManifest() {
 	return JSON.parse(readFileSync(`${ROOT}/package.json`, 'utf-8'));
 }
 
+/**
+ * @param {any} manifest
+ * @returns {void}
+ */
 function writeManifest(manifest) {
 	writeFileSync(`${ROOT}/package.json`, `${JSON.stringify(manifest, null, 2)}\n`);
 }
 
-/** A2: stage exactly the concern's files, commit, and assert the result. */
+/**
+ * A2: stage exactly the concern's files, commit, and assert the result.
+ * @param {string} message
+ * @param {string[]} paths
+ * @returns {void}
+ */
 function commit(message, paths) {
 	run('git', ['add', '--', ...paths]);
 	const staged = git(['diff', '--cached', '--name-only']).split('\n').filter(Boolean);
@@ -40,6 +61,12 @@ function commit(message, paths) {
 	}
 }
 
+/**
+ * @param {string} name
+ * @param {string} version
+ * @param {boolean} dev
+ * @returns {void}
+ */
 function bump(name, version, dev) {
 	const manifest = readManifest();
 	const section =
@@ -55,6 +82,10 @@ function bump(name, version, dev) {
 	commit(`chore(deps): update ${name} to ${version}`, ['package.json', 'pnpm-lock.yaml']);
 }
 
+/**
+ * @param {string[]} names
+ * @returns {void}
+ */
 function remove(names) {
 	const manifest = readManifest();
 	for (const name of names) {
@@ -66,6 +97,10 @@ function remove(names) {
 	commit(`chore(deps): remove ${names.join(', ')}`, ['package.json', 'pnpm-lock.yaml']);
 }
 
+/**
+ * @param {string} version
+ * @returns {void}
+ */
 function pinPnpm(version) {
 	const manifest = readManifest();
 	manifest.packageManager = `pnpm@${version}`;
@@ -85,16 +120,16 @@ function pinPnpm(version) {
 const [command, ...args] = process.argv.slice(2);
 const flags = args.filter((arg) => arg.startsWith('--'));
 const positional = args.filter((arg) => !arg.startsWith('--'));
+const spec = positional[0];
 
-if (command === 'bump' && positional[0]?.includes('@')) {
-	const spec = positional[0];
+if (command === 'bump' && spec !== undefined && spec.includes('@')) {
 	const name = spec.slice(0, spec.lastIndexOf('@'));
 	const version = spec.slice(spec.lastIndexOf('@') + 1);
 	bump(name, version, flags.includes('--dev'));
 } else if (command === 'remove' && positional.length > 0) {
 	remove(positional);
-} else if (command === 'pm' && positional[0]) {
-	pinPnpm(positional[0]);
+} else if (command === 'pm' && spec !== undefined) {
+	pinPnpm(spec);
 } else {
 	console.error(
 		'usage: node scripts/deps.mjs <bump pkg@version [--dev] | remove pkg... | pm version>'
