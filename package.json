@@ -38,6 +38,6 @@
     "cf": "1.0.0-rc.7",
     "mdast-util-mdx": "3.0.0",
     "mdast-util-to-markdown": "2.2.5",
-    "typescript": "7.1.0-beta"
+    "typescript": "7.1.1-rc"
   }
 }
