@@ -4,6 +4,7 @@ import {
 	checkDeadDeps,
 	checkImporterVersions,
 	checkLockfilePin,
+	checkMiseLock,
 	parseConfigs,
 } from '../scripts/check-invariants.mjs';
 
@@ -22,5 +23,9 @@ describe('repo invariants', () => {
 
 	it('references every dependency in tracked files', () => {
 		assert.deepEqual(checkDeadDeps(), []);
+	});
+
+	it('keeps mise.lock in sync with mise.toml', () => {
+		assert.deepEqual(checkMiseLock(), []);
 	});
 });

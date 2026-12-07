@@ -72,8 +72,14 @@ function pinPnpm(version) {
 	writeManifest(manifest);
 	const mise = readFileSync(`${ROOT}/mise.toml`, 'utf-8');
 	writeFileSync(`${ROOT}/mise.toml`, mise.replace(/pnpm = "[^"]+"/, `pnpm = "${version}"`));
+	run('mise', ['install']);
 	run('pnpm', ['install']);
-	commit(`chore(deps): update pnpm to ${version}`, ['package.json', 'mise.toml', 'pnpm-lock.yaml']);
+	commit(`chore(deps): update pnpm to ${version}`, [
+		'package.json',
+		'mise.toml',
+		'mise.lock',
+		'pnpm-lock.yaml',
+	]);
 }
 
 const [command, ...args] = process.argv.slice(2);

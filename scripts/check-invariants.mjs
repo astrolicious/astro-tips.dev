@@ -108,6 +108,17 @@ export function checkDeadDeps() {
 	return failures;
 }
 
+/** S1: mise.lock must match mise.toml so CI's locked install succeeds. */
+export function checkMiseLock() {
+	try {
+		execFileSync('mise', ['install', '--locked'], { cwd: ROOT, stdio: 'pipe' });
+		return [];
+	} catch (error) {
+		const stderr = error.stderr?.toString() ?? error.message;
+		return [`mise.lock out of sync with mise.toml: ${stderr.trim()}`];
+	}
+}
+
 /** S1: pnpm must accept pnpm-workspace.yaml and the frozen lockfile. */
 export function checkWorkspaceConfig() {
 	try {
@@ -128,6 +139,7 @@ const CHECKS = {
 	'lockfile importer versions': checkImporterVersions,
 	'dependency liveness': checkDeadDeps,
 	'pnpm workspace config': checkWorkspaceConfig,
+	'mise lockfile sync': checkMiseLock,
 };
 
 function main() {
