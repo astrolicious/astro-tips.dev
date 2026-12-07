@@ -125,50 +125,50 @@ checksum = "sha256:e2edda75bfb089654705cf65a13b58933bfd5f57148e8ebda916f58a2474f
 url = "https://nodejs.org/dist/v26.13.1/node-v26.13.1-win-x64.zip"
 
 [[tools.pnpm]]
-version = "12.24.0"
+version = "12.26.0"
 backend = "aqua:pnpm/pnpm"
-specifiers = ["12.24.0"]
+specifiers = ["12.26.0"]
 
 [tools.pnpm."platforms.linux-arm64"]
-checksum = "sha256:25d9b8ba9f192fa645240f4070380db80ce69b329aebd2b10155683dbb3e10ff"
-url = "https://github.com/pnpm/pnpm/releases/download/v12.24.0/pnpm-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/796266457"
+checksum = "sha256:321767eb7939c3d09577fed77d1c0c1b0802b690000f301382ea0b9297e01c2e"
+url = "https://github.com/pnpm/pnpm/releases/download/v12.26.0/pnpm-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/819897786"
 provenance = "github-attestations"
 
 [tools.pnpm."platforms.linux-arm64-musl"]
-checksum = "sha256:adb56a4e1757bc35563773f7b7cf0f33ce4ac8cfb2c76fc8597d82f474103e17"
-url = "https://github.com/pnpm/pnpm/releases/download/v12.24.0/pnpm-linux-arm64-musl.tar.gz"
-url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/796266456"
+checksum = "sha256:d90eb5287fe7adc27467d06388e2aafa37e3982de2ec4eaa08cd710b9b34b7b1"
+url = "https://github.com/pnpm/pnpm/releases/download/v12.26.0/pnpm-linux-arm64-musl.tar.gz"
+url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/819897783"
 provenance = "github-attestations"
 
 [tools.pnpm."platforms.linux-x64"]
-checksum = "sha256:1c67021e5203fb4c9cf11d9a4ade225417b299e6ef0316203e15b85cbe374585"
-url = "https://github.com/pnpm/pnpm/releases/download/v12.24.0/pnpm-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/796266454"
+checksum = "sha256:1b27412c9d86763b5722a6e563c34f894e9ddcfa8f613d8778a476633b4e4402"
+url = "https://github.com/pnpm/pnpm/releases/download/v12.26.0/pnpm-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/819897768"
 provenance = "github-attestations"
 
 [tools.pnpm."platforms.linux-x64-musl"]
-checksum = "sha256:f7b7a384a90de37823ea3ce7d0ee20699365ba94285c8a4750ba342846bccb5d"
-url = "https://github.com/pnpm/pnpm/releases/download/v12.24.0/pnpm-linux-x64-musl.tar.gz"
-url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/796266459"
+checksum = "sha256:69a290bc5f10574bac61086b969c902f73d979c6a1d81070600ba95408cabbe8"
+url = "https://github.com/pnpm/pnpm/releases/download/v12.26.0/pnpm-linux-x64-musl.tar.gz"
+url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/819897775"
 provenance = "github-attestations"
 
 [tools.pnpm."platforms.macos-arm64"]
-checksum = "sha256:ea91160035f953190935084d392f0ae43f7a34eb27de5d447fa3485c57f97a64"
-url = "https://github.com/pnpm/pnpm/releases/download/v12.24.0/pnpm-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/796266449"
+checksum = "sha256:3b71a8a0cf3f1bdb8d65c2d06bf54575201ee4a62b7ec568e874af5c31022760"
+url = "https://github.com/pnpm/pnpm/releases/download/v12.26.0/pnpm-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/819897787"
 provenance = "github-attestations"
 
 [tools.pnpm."platforms.macos-x64"]
-checksum = "sha256:8e582cc1474c6cae67a10ab56362323a7f2f0a66f5827f3198c9664e5f42936b"
-url = "https://github.com/pnpm/pnpm/releases/download/v12.24.0/pnpm-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/796266452"
+checksum = "sha256:8d224eb669a321628a167a4dc0dcacbf25d3aea446b67683f8340aa7858e8805"
+url = "https://github.com/pnpm/pnpm/releases/download/v12.26.0/pnpm-darwin-x64.tar.gz"
+url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/819897779"
 provenance = "github-attestations"
 
 [tools.pnpm."platforms.windows-x64"]
-checksum = "sha256:1477274e0c9d4713fcfedcbec74202a655d0086a11f83276bcfc42c190f279d7"
-url = "https://github.com/pnpm/pnpm/releases/download/v12.24.0/pnpm-win32-x64.zip"
-url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/796266461"
+checksum = "sha256:a69c7aad32dd39eef8f1dbb0cc06d81d12e58cd77ba9aae8f2f45ebd8895bd7d"
+url = "https://github.com/pnpm/pnpm/releases/download/v12.26.0/pnpm-win32-x64.zip"
+url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/819897770"
 provenance = "github-attestations"
 
 [[tools.shellcheck]]
