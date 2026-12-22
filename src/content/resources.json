@@ -2568,5 +2568,13 @@
     "link": "https://nordclient.com/uk/blog/astro-content-security-policy-htaccess",
     "updated": "2026-12-06",
     "slug": "astro-content-security-policy-htaccess"
+  },
+  {
+    "tags": ["3rd-party"],
+    "title": "Install Hitsteps on Astro",
+    "description": "Add Hitsteps analytics and heatmaps to an Astro site with the astro-hitsteps integration, count page views across ClientRouter navigation, and check that the first visit arrives.",
+    "link": "https://www.hitsteps.com/plugin/?type=astro&utm_source=astro-tips&utm_medium=community&utm_campaign=astro-guide-astro-tips",
+    "updated": "2026-12-20",
+    "slug": "install-hitsteps-on-astro"
   }
 ]
