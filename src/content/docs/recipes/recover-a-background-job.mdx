@@ -1,0 +1,107 @@
+---
+title: Recovering a background job after a lost reply
+description: Use an Astro Action and a session to recover a missing job receipt without starting a second export or resubmitting on refresh.
+astroRange: ">=7.0.0 <8"
+compatibility:
+  rendering:
+    prerendered: unsupported
+    on-demand: recommended
+  runtimes:
+    node: recommended
+  note: The local exercise keeps receipts in one Node process. Use shared storage for multiple instances.
+---
+
+An editor clicks **Export**, the queue accepts the job, and the connection drops before your Astro Action gets a receipt. Should the editor click again? If the Action generates a new request ID on every call, that second click can start a second export.
+
+Give one export a key **before** the first click. Keep it in the [Astro session](https://docs.astro.build/en/guides/sessions/) and reuse it when the outcome is unknown. The queue must return the original receipt for a repeated key.
+
+## Simulate a lost reply
+
+Start with a local Astro project using the [Node adapter](https://docs.astro.build/en/guides/integrations-guide/node/) and on-demand rendering. We'll export one fixed edition per session. This stand-in for the queue records each new request, then deliberately withholds its first reply. It never runs an export.
+
+```ts title="src/lib/exports.ts"
+const receipts = new Map<string, number>();
+
+export function requestExport(key: string) {
+  const existing = receipts.get(key);
+  if (existing !== undefined) return existing;
+
+  const receipt = receipts.size + 1;
+  receipts.set(key, receipt);
+  console.log("Accepted export", receipt);
+  return undefined; // The caller never received the acknowledgement.
+}
+```
+
+## Reuse the session key in the Action
+
+Read the key on the server. If the session expired, stop here. Inventing a replacement during a retry would make it a new request.
+
+```ts title="src/actions/index.ts"
+import { ActionError, defineAction } from "astro:actions";
+import { requestExport } from "../lib/exports";
+
+export const server = {
+  exportEdition: defineAction({
+    accept: "form",
+    async handler(_, { session }) {
+      const key = await session?.get<string>("exportKey");
+      if (!session || !key) {
+        throw new ActionError({ code: "BAD_REQUEST", message: "Missing export session" });
+      }
+      if (!(await session.get("receipt"))) {
+        const receipt = requestExport(key);
+        if (receipt === undefined) session.set("uncertain", true);
+        else session.set("receipt", receipt);
+      }
+      return { handled: true };
+    },
+  }),
+};
+```
+
+## Redirect the form back to a read
+
+Use [the Action result](https://docs.astro.build/en/guides/actions/) to redirect with HTTP 303. The browser follows with a GET, so refreshing the page only reads the session. Only a form submission can contact the queue.
+
+```astro title="src/pages/export.astro"
+---
+import { actions } from "astro:actions";
+export const prerender = false;
+
+Astro.response.headers.set("Cache-Control", "private, no-store");
+const result = Astro.getActionResult(actions.exportEdition);
+if (result?.data) return Astro.redirect("/export", 303);
+if (result?.error || !Astro.session) {
+  return new Response("Check the original export before starting another.", {
+    status: 400, headers: { "Cache-Control": "no-store" },
+  });
+}
+
+if (!(await Astro.session.get("exportKey"))) {
+  Astro.session.set("exportKey", crypto.randomUUID());
+}
+const uncertain = await Astro.session.get<boolean>("uncertain");
+const receipt = await Astro.session.get<number>("receipt");
+---
+<h1>Export this edition</h1>
+{receipt ? <p>Accepted as export #{receipt}</p> : (
+  <form method="POST" action={actions.exportEdition}>
+    {uncertain && <p>The queue may already have accepted this export.</p>}
+    <button>{uncertain ? "Recover receipt" : "Export"}</button>
+  </form>
+)}
+```
+
+## Test the second click
+
+1. Start the dev server and visit `/export`. Click **Export**. Look for one `Accepted export` line in the terminal.
+2. Refresh twice. The warning should remain, with no new log lines from the queue.
+3. Click **Recover receipt**. The number should match the original log line. A receipt means accepted, even if the export hasn't finished.
+4. Open the page in a separate private session. It should show **Export** without the previous receipt.
+
+To test an actual dropped HTTP connection, the [link review example](https://github.com/primitivesystemsdev/examples/tree/c4672f407c0608b0a6d7915774710c1b8d78a652/astro) runs a local queue fixture and checks that two identical submissions create one job. Its test also covers a rate limit, where it stops instead of retrying.
+
+## Before using a real queue
+
+The map disappears on restart, and a session can expire or be cleared. For a recoverable export, persist the key and immutable edition with the authenticated owner before submission. Authorize each lookup and use a queue that atomically deduplicates concurrent submissions for the whole retry window. If that window has closed, reconcile the original request before sending anything else. Keep a separate key for each new edition.
