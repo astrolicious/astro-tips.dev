@@ -1,0 +1,68 @@
+---
+title: Enforce a JPEG size limit at build time
+description: Set a 100 KB limit for a JPEG preview and stop the Astro build if the file cannot fit.
+astroRange: ">=7.4.13 <8"
+compatibility:
+  rendering:
+    prerendered: recommended
+  runtimes:
+    node:
+      status: supported
+      version: "^24.16.0"
+      note: Tested on Node.js 24.16.0 with Astro 7.4.13 and 7.4.14.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import AllPackageManagers from "~/components/AllPackageManagers.astro";
+
+A CMS might accept a preview only if it fits in 100,000 bytes. The same JPEG quality can meet that limit for one photo and exceed it for another. Use an [Astro static endpoint](https://docs.astro.build/en/guides/endpoints/#static-file-endpoints) to check the encoded size during the build. You can serve the resulting file from a static host.
+
+<Steps>
+
+1. From the root of a static Astro project, install the encoder as a development dependency. Use Node.js 24 and Astro’s default output directory.
+
+    <AllPackageManagers pkg="purejsimage@0.22.0" dev />
+
+2. Save a JPEG as `photo.jpg` next to `package.json`. Keep it outside `public/` so Astro won't copy the original to your build output. To reproduce the sizes below, use [this sample JPEG](https://purejsimage.com/assets/readme/whole-slide-viewer.jpg).
+
+3. Create the endpoint below. The `.ts` extension disappears from the generated URL, so `preview.jpg.ts` produces `preview.jpg`.
+
+    ```ts title="src/pages/preview.jpg.ts"
+    import type { APIRoute } from "astro";
+    import { createImageLibrary } from "purejsimage";
+    import { jpegCodec } from "purejsimage/codecs/jpeg";
+    import { encodeToSize } from "purejsimage/encode-to-size";
+
+    export const prerender = true;
+
+    export const GET = (async () => {
+      const images = createImageLibrary([jpegCodec]);
+      const photo = await images.open("photo.jpg", {
+        limits: { maxInputBytes: 12_000_000, maxPixels: 24_000_000 },
+      });
+      const preview = photo.autoOrient().resize({
+        width: 1600,
+        height: 1600,
+        fit: "inside",
+        withoutEnlargement: true,
+      });
+      const result = await encodeToSize(preview.jpeg({ quality: 90 }), {
+        maxBytes: 100_000,
+        minQuality: 45,
+        fallbackWidth: 640,
+      });
+      return new Response(result.data.slice(), {
+        headers: { "Content-Type": "image/jpeg" },
+      });
+    }) satisfies APIRoute;
+    ```
+
+    The first pass fits the photo inside 1600 × 1600. If the JPEG still exceeds 100,000 bytes at quality 45, the encoder can try a smaller image 640 pixels wide. Omit `fallbackWidth` if you need to keep the original resize dimensions.
+
+4. Run `npm run build` from the project root and check `dist/preview.jpg`. With the sample, the 231,879-byte input produces an 87,677-byte preview at 640 × 395.
+
+5. Set `maxBytes` to `1` and build again. The encoder throws when it cannot meet the limit, so Astro stops the build. Restore `100_000` and build once more.
+
+</Steps>
+
+If the preview looks too soft, increase `minQuality` and let the encoder try a smaller width. See [how the sample changes at different JPEG qualities](https://purejsimage.com/blog/jpeg-file-size/) to compare the tradeoff.
