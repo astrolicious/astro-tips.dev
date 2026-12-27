@@ -2568,5 +2568,13 @@
     "link": "https://nordclient.com/uk/blog/astro-content-security-policy-htaccess",
     "updated": "2026-12-06",
     "slug": "astro-content-security-policy-htaccess"
+  },
+  {
+    "tags": ["markdown", "3rd-party"],
+    "title": "Add ads to an Astro blog",
+    "description": "Load a script once per page with is:inline in a shared Astro head. Place raw HTML between paragraphs in one Markdown post and check the built pages for duplicate tags and units.",
+    "link": "https://rocketsloth.ai/guides/astro-blog-ads",
+    "updated": "2026-12-14",
+    "slug": "astro-blog-ads"
   }
 ]
