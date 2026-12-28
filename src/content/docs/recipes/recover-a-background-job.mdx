@@ -20,7 +20,13 @@ Give one export a key **before** the first click. Keep it in the [Astro session]
 Start with a local Astro project using the [Node adapter](https://docs.astro.build/en/guides/integrations-guide/node/) and on-demand rendering. We'll export one fixed edition per session. This stand-in for the queue records each new request, then deliberately withholds its first reply. It never runs an export.
 
 ```ts title="src/lib/exports.ts"
+import { hash } from "node:crypto";
+
 const receipts = new Map<string, number>();
+
+export function formId(key: string, uncertain?: boolean) {
+  return hash("sha256", `export-form/${key}/${uncertain ? "recover" : "start"}`);
+}
 
 export function requestExport(key: string) {
   const existing = receipts.get(key);
@@ -35,19 +41,20 @@ export function requestExport(key: string) {
 
 ## Reuse the session key in the Action
 
-Read the key on the server. If the session expired, stop here. Inventing a replacement during a retry would make it a new request.
+Read the key on the server. An old tab can still show **Recover receipt** after another tab starts a new session. Check that the form matches the current export and the button the editor saw. The hidden field carries a fingerprint, so the queue key stays on the server.
 
 ```ts title="src/actions/index.ts"
 import { ActionError, defineAction } from "astro:actions";
-import { requestExport } from "../lib/exports";
+import { formId, requestExport } from "../lib/exports";
 
 export const server = {
   exportEdition: defineAction({
     accept: "form",
-    async handler(_, { session }) {
+    async handler(form, { session }) {
       const key = await session?.get<string>("exportKey");
-      if (!session || !key) {
-        throw new ActionError({ code: "BAD_REQUEST", message: "Missing export session" });
+      const uncertain = await session?.get<boolean>("uncertain");
+      if (!session || !key || form.get("exportForm") !== formId(key, uncertain)) {
+        throw new ActionError({ code: "BAD_REQUEST", message: "Stale export form" });
       }
       if (!(await session.get("receipt"))) {
         const receipt = requestExport(key);
@@ -67,6 +74,7 @@ Use [the Action result](https://docs.astro.build/en/guides/actions/) to redirect
 ```astro title="src/pages/export.astro"
 ---
 import { actions } from "astro:actions";
+import { formId } from "../lib/exports";
 export const prerender = false;
 
 Astro.response.headers.set("Cache-Control", "private, no-store");
@@ -78,8 +86,10 @@ if (result?.error || !Astro.session) {
   });
 }
 
-if (!(await Astro.session.get("exportKey"))) {
-  Astro.session.set("exportKey", crypto.randomUUID());
+let key = await Astro.session.get<string>("exportKey");
+if (!key) {
+  key = crypto.randomUUID();
+  Astro.session.set("exportKey", key);
 }
 const uncertain = await Astro.session.get<boolean>("uncertain");
 const receipt = await Astro.session.get<number>("receipt");
@@ -87,6 +97,7 @@ const receipt = await Astro.session.get<number>("receipt");
 <h1>Export this edition</h1>
 {receipt ? <p>Accepted as export #{receipt}</p> : (
   <form method="POST" action={actions.exportEdition}>
+    <input type="hidden" name="exportForm" value={formId(key, uncertain)} />
     {uncertain && <p>The queue may already have accepted this export.</p>}
     <button>{uncertain ? "Recover receipt" : "Export"}</button>
   </form>
@@ -100,7 +111,9 @@ const receipt = await Astro.session.get<number>("receipt");
 3. Click **Recover receipt**. The number should match the original log line. A receipt means accepted, even if the export hasn't finished.
 4. Open the page in a separate private session. It should show **Export** without the previous receipt.
 
-To test an actual dropped HTTP connection, the [link review example](https://github.com/primitivesystemsdev/examples/tree/c4672f407c0608b0a6d7915774710c1b8d78a652/astro) runs a local queue fixture and checks that two identical submissions create one job. Its test also covers a rate limit, where it stops instead of retrying.
+In the separate session, click **Export** and leave the recovery form open. To simulate expiry, clear only the local demo’s session cookie, then open `/export` in a new tab of that same session. Click **Recover receipt** in the old tab. Expect HTTP 400 and no new `Accepted export` line.
+
+To test an actual dropped HTTP connection, the [link review example](https://github.com/primitivesystemsdev/examples/tree/fce2e499a73aea939f60008cbef112aaf9199b0a/astro) runs a local queue fixture and checks that two identical submissions create one job. Its test also covers a rate limit, where it stops instead of retrying.
 
 ## Before using a real queue
 
