@@ -2600,5 +2600,13 @@
     "link": "https://getastrothemes.com/blog/migrate-ghost-to-astro/",
     "updated": "2026-12-28",
     "slug": "migrate-ghost-to-astro"
+  },
+  {
+    "tags": ["3rd-party", "content-collections"],
+    "title": "Astro CMS: git-based, headless and click-to-edit compared",
+    "description": "Astro does not ship with a CMS. A table of headless, git-based and click-to-edit editors: where content lives, what you build and what the client sees.",
+    "link": "https://pagemancer.com/blog/astro-cms/",
+    "updated": "2026-12-22",
+    "slug": "astro-cms-git-based-headless-and-click-to-edit-compared"
   }
 ]
