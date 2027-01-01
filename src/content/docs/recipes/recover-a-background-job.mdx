@@ -28,8 +28,12 @@ export function formId(key: string, uncertain?: boolean) {
   return hash("sha256", `export-form/${key}/${uncertain ? "recover" : "start"}`);
 }
 
+export function readReceipt(key: string) {
+  return receipts.get(key);
+}
+
 export function requestExport(key: string) {
-  const existing = receipts.get(key);
+  const existing = readReceipt(key);
   if (existing !== undefined) return existing;
 
   const receipt = receipts.size + 1;
@@ -43,9 +47,11 @@ export function requestExport(key: string) {
 
 Read the key on the server. An old tab can still show **Recover receipt** after another tab starts a new session. Check that the form matches the current export and the button the editor saw. The hidden field carries a fingerprint, so the queue key stays on the server.
 
+If the session says the first reply was lost, only look up the receipt. The queue could have forgotten the key while the session was still valid. Submitting it again could start another export.
+
 ```ts title="src/actions/index.ts"
 import { ActionError, defineAction } from "astro:actions";
-import { formId, requestExport } from "../lib/exports";
+import { formId, readReceipt, requestExport } from "../lib/exports";
 
 export const server = {
   exportEdition: defineAction({
@@ -57,7 +63,10 @@ export const server = {
         throw new ActionError({ code: "BAD_REQUEST", message: "Stale export form" });
       }
       if (!(await session.get("receipt"))) {
-        const receipt = requestExport(key);
+        const receipt = uncertain ? readReceipt(key) : requestExport(key);
+        if (uncertain && receipt === undefined) {
+          throw new ActionError({ code: "BAD_REQUEST", message: "Original receipt unavailable" });
+        }
         if (receipt === undefined) session.set("uncertain", true);
         else session.set("receipt", receipt);
       }
@@ -112,6 +121,8 @@ const receipt = await Astro.session.get<number>("receipt");
 4. Open the page in a separate private session. It should show **Export** without the previous receipt.
 
 In the separate session, click **Export** and leave the recovery form open. To simulate expiry, clear only the local demo’s session cookie, then open `/export` in a new tab of that same session. Click **Recover receipt** in the old tab. Expect HTTP 400 and no new `Accepted export` line.
+
+To simulate a lost queue record, temporarily add `receipts.delete(key);` after the log in `requestExport`. In a fresh session, click **Export** and then **Recover receipt**. Expect HTTP 400 on recovery and only one `Accepted export` line. Remove the temporary line.
 
 To test an actual dropped HTTP connection, the [link review example](https://github.com/primitivesystemsdev/examples/tree/fce2e499a73aea939f60008cbef112aaf9199b0a/astro) runs a local queue fixture and checks that two identical submissions create one job. Its test also covers a rate limit, where it stops instead of retrying.
 
