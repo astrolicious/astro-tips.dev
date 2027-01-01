@@ -29,12 +29,12 @@
     "starlight-package-managers": "0.13.1"
   },
   "devDependencies": {
-    "@astrojs/ts-content-mapper": "0.2.0",
+    "@astrojs/ts-content-mapper": "0.2.1",
     "@biomejs/biome": "2.6.10",
     "@cloudflare/vite-plugin": "2.2.3",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@types/semver": "7.8.0",
     "cf": "1.4.0",
-    "typescript": "7.1.1-rc"
+    "typescript": "7.1.2"
   }
 }
