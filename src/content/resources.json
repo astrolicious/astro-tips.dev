@@ -2600,5 +2600,13 @@
     "link": "https://getastrothemes.com/blog/migrate-ghost-to-astro/",
     "updated": "2026-12-28",
     "slug": "migrate-ghost-to-astro"
+  },
+  {
+    "tags": ["db", "deploy"],
+    "title": "A barbershop booking site that can't double-book: Astro inside one Durable Object",
+    "description": "How one Durable Object with SQLite serves the Astro pages and takes the bookings, so two people can't book the same time.",
+    "link": "https://flatfeeweb.com/work/bonscut/",
+    "updated": "2026-11-23",
+    "slug": "a-barbershop-booking-site-that-cant-double-book"
   }
 ]
