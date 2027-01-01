@@ -2602,6 +2602,14 @@
     "slug": "migrate-ghost-to-astro"
   },
   {
+    "tags": ["3rd-party", "content-collections"],
+    "title": "Astro CMS: git-based, headless and click-to-edit compared",
+    "description": "Astro does not ship with a CMS. A table of headless, git-based and click-to-edit editors: where content lives, what you build and what the client sees.",
+    "link": "https://pagemancer.com/blog/astro-cms/",
+    "updated": "2026-12-22",
+    "slug": "astro-cms-git-based-headless-and-click-to-edit-compared"
+  },
+  {
     "tags": ["db", "deploy"],
     "title": "A barbershop booking site that can't double-book: Astro inside one Durable Object",
     "description": "How one Durable Object with SQLite serves the Astro pages and takes the bookings, so two people can't book the same time.",
