@@ -3,7 +3,7 @@
   "type": "module",
   "private": true,
   "version": "0.0.0",
-  "packageManager": "pnpm@12.28.0",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
@@ -19,22 +19,22 @@
     "deploy": "cf deploy"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "15.0.0-beta.6",
-    "@astrojs/starlight": "0.43.2",
+    "@astrojs/cloudflare": "15.0.1",
+    "@astrojs/starlight": "0.43.4",
     "@fontsource/inter": "^5.3.1",
-    "astro": "7.4.14",
+    "astro": "7.5.5",
     "satori-astro": "^0.4.1",
     "semver": "7.8.6",
     "sharp": "0.35.6",
     "starlight-package-managers": "0.13.1"
   },
   "devDependencies": {
-    "@astrojs/ts-content-mapper": "0.2.0",
-    "@biomejs/biome": "2.6.10",
-    "@cloudflare/vite-plugin": "2.0.1",
-    "@types/node": "26.6.11",
+    "@astrojs/ts-content-mapper": "0.2.1",
+    "@biomejs/biome": "2.6.12",
+    "@cloudflare/vite-plugin": "2.2.3",
+    "@types/node": "26.6.12",
     "@types/semver": "7.8.0",
-    "cf": "1.0.0",
-    "typescript": "7.1.1-rc"
+    "cf": "1.4.0",
+    "typescript": "7.1.2"
   }
 }

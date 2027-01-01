@@ -8,8 +8,8 @@ local allSteps = new Mapping<String, Step> {
         check = "pnpm exec biome check {{files}}"
         fix = "pnpm exec biome check --write {{files}}"
     }
-    ["jactionlint"] = (Builtins.jactionlint) {
-        check = "jactionlint --profile pedantic {{files}}"
+    ["arbitre"] = (Builtins.arbitre) {
+        check = "arbitre --profile pedantic {{files}}"
     }
     ["repo-invariants"] = new Step {
         check = "node scripts/check-invariants.mjs"
