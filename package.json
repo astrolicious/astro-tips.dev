@@ -19,10 +19,10 @@
     "deploy": "cf deploy"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "15.0.0-beta.6",
+    "@astrojs/cloudflare": "15.0.1",
     "@astrojs/starlight": "0.43.2",
     "@fontsource/inter": "^5.3.1",
-    "astro": "7.4.14",
+    "astro": "7.5.5",
     "satori-astro": "^0.4.1",
     "semver": "7.8.6",
     "sharp": "0.35.6",
