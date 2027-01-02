@@ -2616,5 +2616,13 @@
     "link": "https://flatfeeweb.com/work/bonscut/",
     "updated": "2026-11-23",
     "slug": "a-barbershop-booking-site-that-cant-double-book"
+  },
+  {
+    "tags": ["images", "3rd-party"],
+    "title": "Astro OG Image Integration with MyOG.social",
+    "description": "Add one component to a shared layout so static pages and content collection entries each get their own OG image from MyOG.social, a paid hosted service. Includes checks for duplicate image tags.",
+    "link": "https://myog.social/docs/astro",
+    "updated": "2027-01-02",
+    "slug": "astro-og-image-integration-myog"
   }
 ]
